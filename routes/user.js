@@ -23,7 +23,7 @@ router.post("/signup",async (req,res)=>{
         email,
         password
     });
-    return res.render("home");
+    return res.redirect("/");
 });
 
 router.post("/signin",async(req,res)=>{

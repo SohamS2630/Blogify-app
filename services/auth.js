@@ -1,9 +1,10 @@
 const JWT = require('jsonwebtoken');
-const secret = "PavBaji_is_TAsty";
+const secret = process.env.JWT_SECRET;
 
 function CreateTokenForUser(user){
     const payload = {
         _id:user._id,
+        fullname: user.fullname,
         email:user.email,
         profileImageURL:user.profileImageURL,
         role:user.role

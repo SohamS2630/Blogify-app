@@ -19,7 +19,7 @@ const UserSchema = new Schema({
     },
     profileImageURL: {
       type: String,
-      default: "/images/default.webp",
+      default: "/uploads/images/default.webp",
     },
     role: {
       type: String,
