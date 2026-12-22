@@ -1,5 +1,6 @@
 const { Schema, model} = require('mongoose');
 const bcrypt = require('bcrypt');
+const { CreateTokenForUser } = require("../services/auth");
 
 
 const UserSchema = new Schema({
@@ -40,29 +41,16 @@ UserSchema.pre("save", async function () {
   user.password = hashedPassword;
 });
 
-UserSchema.static("matchPassword", async function (email, password) {
+UserSchema.static("MatchPasswordAndGenerateToken", async function (email, password) {
   const user = await this.findOne({ email });
   if (!user) throw new Error("User not found!");
 
   const isMatch = await bcrypt.compare(password, user.password);
   if (!isMatch) throw new Error("Incorrect Password!");
 
-  return user;
+  const token = CreateTokenForUser(user);
+  return token;
 });
-
-// UserSchema.static(
-//   "matchPasswordAndGenerateToken",
-//   async function (email, password) {
-//     const user = await this.findOne({ email });
-//     if (!user) throw new Error("User not found!");
-
-//     const isMatch = await bcrypt.compare(password, user.password);
-//     if (!isMatch) throw new Error("Incorrect Password!");
-
-//     const token = createTokenForUser(user);
-//     return token;
-//   }
-// );
 
 
 const USER = model('user',UserSchema);
